@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0908;
+  --color-surface: #14110f;
+  --color-raised: #1c1814;
+  --color-cream: #f3ece0;
+  --color-muted: #a39a8c;
+  --color-brass: #c9a45c;
+  --color-brass-soft: #e4c887;
+  --color-danger: #f0a5a5;
+  --color-ok: #8fd3a4;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-next), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-next), ui-serif, Georgia, serif;
+}
+
+:root { color-scheme: dark; }
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: rgb(201 164 92 / 0.4); }
+:focus-visible { outline: 2px solid var(--color-brass-soft); outline-offset: 3px; }
+html { scroll-behavior: smooth; }
+
+@layer components {
+  .shell { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .display { font-family: var(--font-display); font-weight: 600; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  .eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-brass); font-weight: 600; }
+  .btn {
+    display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.5rem;
+    padding-inline: 1.5rem; border-radius: 999px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    border: 1px solid transparent; transition: background-color 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--color-brass); color: #17120a; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-brass-soft); }
+  .btn-ghost { border-color: rgb(243 236 224 / 0.18); color: var(--color-cream); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--color-brass); background: rgb(201 164 92 / 0.08); }
+  .btn-danger { border-color: rgb(240 165 165 / 0.4); color: var(--color-danger); }
+  .btn-danger:hover:not(:disabled) { background: rgb(240 165 165 / 0.1); }
+  .btn-sm { min-height: 2.5rem; padding-inline: 1rem; font-size: 0.875rem; }
+  .field {
+    width: 100%; padding: 0.8rem 1rem; border-radius: 0.8rem; font-size: 1rem; /* 16px avoids iOS zoom */
+    border: 1px solid rgb(243 236 224 / 0.14); background: var(--color-surface);
+  }
+  .field:focus { outline: none; border-color: var(--color-brass); box-shadow: 0 0 0 4px rgb(201 164 92 / 0.18); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .label { display: block; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--color-muted); }
+  .error { margin-top: 0.4rem; font-size: 0.85rem; color: var(--color-danger); }
+  .panel { border: 1px solid rgb(243 236 224 / 0.1); border-radius: 1.25rem; background: var(--color-surface); }
+  .chip {
+    min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; font-size: 0.9rem; cursor: pointer;
+    border: 1px solid rgb(243 236 224 / 0.16); transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .chip:hover:not(:disabled) { border-color: var(--color-brass); }
+  .chip[aria-pressed="true"], .chip[data-active="true"] { background: var(--color-brass); border-color: var(--color-brass); color: #17120a; font-weight: 600; }
+  .chip:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.75rem; font-weight: 600; border: 1px solid; }
+}
+
+.pole {
+  background: repeating-linear-gradient(135deg, var(--color-brass) 0 22px, var(--color-cream) 22px 44px, #6b5530 44px 66px, var(--color-cream) 66px 88px);
+  background-size: 124px 124px;
+  animation: pole 6s linear infinite;
+}
+@keyframes pole { to { background-position: 0 124px; } }
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
