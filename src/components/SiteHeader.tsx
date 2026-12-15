@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export function SiteHeader() {
   return (
-    <header className="absolute inset-x-0 top-0 z-20">
+    <header className="fixed inset-x-0 top-0 z-30 border-b border-cream/10 bg-ink/85 backdrop-blur-md">
       <div className="shell flex h-20 items-center justify-between">
         <Logo />
         <nav aria-label="Main" className="flex items-center gap-5 text-sm">

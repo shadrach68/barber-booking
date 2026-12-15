@@ -52,7 +52,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="services" aria-labelledby="services-title" className="shell scroll-mt-8 py-20 sm:py-28">
+        <section id="services" aria-labelledby="services-title" className="shell scroll-mt-20 py-20 sm:py-28">
           <p className="eyebrow mb-4">The menu</p>
           <h2 id="services-title" className="display text-[clamp(2.2rem,5vw,3.8rem)]">Services &amp; prices</h2>
           <ul className="mt-12 divide-y divide-cream/10 border-y border-cream/10">
@@ -74,7 +74,7 @@ export default async function Home() {
           </ul>
         </section>
 
-        <section id="team" aria-labelledby="team-title" className="border-y border-cream/10 bg-surface py-20 sm:py-28">
+        <section id="team" aria-labelledby="team-title" className="scroll-mt-20 border-y border-cream/10 bg-surface py-20 sm:py-28">
           <div className="shell">
             <p className="eyebrow mb-4">The chairs</p>
             <h2 id="team-title" className="display text-[clamp(2.2rem,5vw,3.8rem)]">Meet your barbers</h2>
@@ -112,7 +112,7 @@ export default async function Home() {
           </ol>
         </section>
 
-        <section id="visit" aria-labelledby="visit-title" className="border-t border-cream/10 bg-surface py-20 sm:py-28">
+        <section id="visit" aria-labelledby="visit-title" className="scroll-mt-20 border-t border-cream/10 bg-surface py-20 sm:py-28">
           <div className="shell grid gap-14 lg:grid-cols-2">
             <div>
               <p className="eyebrow mb-4">Find us</p>
