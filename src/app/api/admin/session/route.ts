@@ -12,7 +12,10 @@ export async function POST(request: Request) {
     const res = NextResponse.json({ ok: true });
     res.cookies.set(SESSION_COOKIE, cookie, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: SESSION_MAX_AGE_S });
     return res;
-  } catch {
+  } catch (error) {
+    // Log the reason (never the token) so a misconfigured deployment can be diagnosed from the server logs.
+    const e = error as { code?: string; message?: string };
+    console.error("admin session failed:", e.code ?? "", (e.message ?? String(error)).slice(0, 300));
     return fail(401, "unauthorised", "Sign-in could not be verified. Please try again.");
   }
 }
