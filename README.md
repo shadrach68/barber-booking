@@ -4,6 +4,8 @@ A complete booking system for a (fictional) Lagos barber shop. Customers pick a 
 
 Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Firebase** (Firestore + Authentication), **Paystack** payments and optional **Resend** emails.
 
+**Live demo: https://barber-booking-topaz.vercel.app**
+
 > This is a demo project for a made-up business. Out of the box it runs in a clearly labelled **demo payment mode** so nobody can be charged by accident.
 
 ## What it does
