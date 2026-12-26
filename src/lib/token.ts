@@ -18,3 +18,19 @@ export function tokenMatches(bookingId: string, token: string | null | undefined
   const b = Buffer.from(manageToken(bookingId));
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+/** A tamper-proof string: `value.signature`. Used for the admin session cookie. */
+export function signValue(purpose: string, value: string) {
+  const mac = createHmac("sha256", secret()).update(`${purpose}:${value}`).digest("base64url");
+  return `${Buffer.from(value).toString("base64url")}.${mac}`;
+}
+
+/** Returns the original value if the signature is genuine for this purpose, otherwise null. */
+export function readSigned(purpose: string, signed: string): string | null {
+  const [body, mac] = signed.split(".");
+  if (!body || !mac) return null;
+  const value = Buffer.from(body, "base64url").toString();
+  const expected = createHmac("sha256", secret()).update(`${purpose}:${value}`).digest("base64url");
+  const a = Buffer.from(mac), b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b) ? value : null;
+}
