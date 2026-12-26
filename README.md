@@ -36,7 +36,7 @@ Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Fi
 
 ## Run it locally
 
-Requirements: Node 20+. For the emulators also install the Firebase CLI (`npm i -g firebase-tools`) and a Java 21+ runtime.
+Requirements: Node 24 (the version Vercel is pinned to in `package.json`). For the emulators also install the Firebase CLI (`npm i -g firebase-tools`) and a Java 21+ runtime.
 
 ```bash
 npm install
