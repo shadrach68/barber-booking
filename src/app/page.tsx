@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarCheck, Clock, CreditCard, MapPin, Phone, Scissors } from "lucide-react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BarberHero } from "@/components/three/BarberHero";
 import { BOOKING_RULES, DEFAULT_SERVICES, HOURS, SHOP, STAFF } from "@/lib/config";
 import { getRepo } from "@/lib/db";
 import type { Service } from "@/lib/db/types";
@@ -30,7 +31,7 @@ export default async function Home() {
       <SiteHeader />
       <main id="main">
         <section className="grain relative isolate overflow-hidden pb-20 pt-36 sm:pb-28 sm:pt-44">
-          <div aria-hidden className="pole absolute right-[8%] top-0 -z-10 hidden h-full w-14 opacity-90 md:block" />
+          <BarberHero />
           <div aria-hidden className="absolute -left-40 top-1/3 -z-10 size-[34rem] rounded-full bg-brass/10 blur-3xl" />
           <div className="shell">
             <p className="eyebrow mb-6">Lekki, Lagos · Est. 2019</p>

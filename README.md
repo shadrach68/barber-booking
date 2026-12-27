@@ -22,6 +22,19 @@ Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Fi
 - Track deposits collected and refunds still to send.
 - Add, edit, hide or delete services; close specific days.
 
+## The 3D landing page
+
+The hero has a real-time 3D scene (React Three Fiber): a barber pole with climbing stripes, scissors that snip, a comb and drifting gold dust. It follows the pointer and the scroll.
+
+It is built to never get in the way:
+- three.js loads only after the page has painted, and drawing stops when the hero is off screen.
+- The scene steps down its own quality if frames run slow, and falls back to a plain CSS pole on devices without usable graphics, including software-rendered WebGL.
+- A **Motion on/off** button in the header (and the device's "reduce motion" setting) switches all animation off, leaving a still frame.
+- Phones get a lighter, dimmed version so the text stays readable.
+- The scene never blocks clicks, and nothing 3D loads on the booking or admin pages.
+
+To test the scene on a machine without a GPU, add `?scene3d=force` to the address.
+
 ## How the tricky parts work
 
 | Problem | Approach |
